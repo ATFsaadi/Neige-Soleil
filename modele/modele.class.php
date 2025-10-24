@@ -2,7 +2,7 @@
 class Modele {
     private $unPdo;
 
-    //-- Constructeur : connexion à la base de données
+    // Constructeur : connexion à la base de données
     public function __construct() {
         $url = "mysql:host=localhost;dbname=NsImmo";
         $user = "root";
@@ -17,10 +17,7 @@ class Modele {
         }
     }
 
-
-    //-- Gestion des Utilisateurs
-
-
+    // Gestion des Utilisateurs
     public function select_user($email, $mdp) {
         $requete = "SELECT * FROM Utilisateur WHERE email = :email AND mdp = :mdp";
         $stmt = $this->unPdo->prepare($requete);
@@ -47,10 +44,7 @@ class Modele {
         return $stmt->fetch(PDO::FETCH_ASSOC);
     }
 
-
-    //-- Gestion des Appartements
-
-
+    // Gestion des Appartements
     public function insert_appartement($tab) {
         $requete = "INSERT INTO Appartement VALUES (null, :adresse, :surface, :designation, :idproprio)";
         $exec = $this->unPdo->prepare($requete);
@@ -103,10 +97,7 @@ class Modele {
         return $exec->fetch();
     }
 
-
-    //-- Gestion des Propriétaires
-
-
+    // Gestion des Propriétaires
     public function insert_proprietaire($tab) {
         $requete = "INSERT INTO proprietaire VALUES (null, :nom, :prenom, :email, :adresse)";
         $exec = $this->unPdo->prepare($requete);
@@ -159,10 +150,7 @@ class Modele {
         return $exec->fetch();
     }
 
-
-    //-- Gestion des Clients
-
-
+    // Gestion des Clients
     public function insert_client($tab) {
         $requete = "INSERT INTO client VALUES (null, :nom, :prenom, :email, :adresse)";
         $exec = $this->unPdo->prepare($requete);
@@ -212,6 +200,61 @@ class Modele {
         $requete = "SELECT * FROM Client WHERE idclient = :idclient";
         $exec = $this->unPdo->prepare($requete);
         $exec->execute([":idclient" => $idclient]);
+        return $exec->fetch();
+    }
+
+    // Gestion des Locations
+    public function insert_location($tab) {
+        $requete = "INSERT INTO location VALUES (null, :dateDebut, :dateFin, :description, :idappart, :idclient)";
+        $exec = $this->unPdo->prepare($requete);
+        $exec->execute([
+            ":dateDebut" => $tab['dateDebut'],
+            ":dateFin" => $tab['dateFin'],
+            ":description" => $tab['description'],
+            ":idappart" => $tab['idappart'],
+            ":idclient" => $tab['idclient']
+        ]);
+    }
+
+    public function selectAll_locations() {
+        $requete = "SELECT * FROM location";
+        $exec = $this->unPdo->prepare($requete);
+        $exec->execute();
+        return $exec->fetchAll();
+    }
+
+    public function selectLike_location($filtre) {
+        $requete = "SELECT * FROM location WHERE description LIKE :filtre";
+        $exec = $this->unPdo->prepare($requete);
+        $exec->execute([":filtre" => "%" . $filtre . "%"]);
+        return $exec->fetchAll();
+    }
+
+    public function delete_location($idlocation) {
+        $requete = "DELETE FROM location WHERE idlocation = :idlocation";
+        $exec = $this->unPdo->prepare($requete);
+        $exec->execute([":idlocation" => $idlocation]);
+    }
+
+    public function update_location($tab) {
+        $requete = "UPDATE location 
+                    SET dateDebut = :dateDebut, dateFin = :dateFin, description = :description, idappart = :idappart, idclient = :idclient
+                    WHERE idlocation = :idlocation";
+        $exec = $this->unPdo->prepare($requete);
+        $exec->execute([
+            ":idlocation" => $tab['idlocation'],
+            ":dateDebut" => $tab['dateDebut'],
+            ":dateFin" => $tab['dateFin'],
+            ":description" => $tab['description'],
+            ":idappart" => $tab['idappart'],
+            ":idclient" => $tab['idclient']
+        ]);
+    }
+
+    public function selectWhere_location($idlocation) {
+        $requete = "SELECT * FROM location WHERE idlocation = :idlocation";
+        $exec = $this->unPdo->prepare($requete);
+        $exec->execute([":idlocation" => $idlocation]);
         return $exec->fetch();
     }
 }
