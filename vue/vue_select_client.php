@@ -30,12 +30,12 @@
                     echo "<td>".$unClient['email']."</td>";
                     echo "<td>".$unClient['adresse']."</td>";
                     echo "<td>"; 
-                    echo "<a href='index.php?page=4&action=sup&idappart=".$unClient['idclient']."' 
+                    echo "<a href='index.php?page=4&action=sup&idclient=".$unClient['idclient']."' 
                            onclick=\"return confirm('Voulez-vous vraiment supprimer cet Client ?');\" 
                            class='btn btn-danger btn-sm me-1'>
                            <i class='bi bi-trash'></i>
                           </a>";
-                    echo "<a href='index.php?page=4&action=edit&idappart=".$unClient['idclient']."' 
+                    echo "<a href='index.php?page=4&action=edit&idclient=".$unClient['idclient']."' 
                            class='btn btn-warning btn-sm'>
                            <i class='bi bi-pencil'></i>
                           </a>";

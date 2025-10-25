@@ -30,12 +30,12 @@
                     echo "<td>".$unProprietaire['email']."</td>";
                     echo "<td>".$unProprietaire['adresse']."</td>";
                     echo "<td>"; 
-                    echo "<a href='index.php?page=3&action=sup&idappart=".$unProprietaire['idproprio']."' 
+                    echo "<a href='index.php?page=3&action=sup&idproprio=".$unProprietaire['idproprio']."' 
                            onclick=\"return confirm('Voulez-vous vraiment supprimer cet Proprietaire ?');\" 
                            class='btn btn-danger btn-sm me-1'>
                            <i class='bi bi-trash'></i>
                           </a>";
-                    echo "<a href='index.php?page=3&action=edit&idappart=".$unProprietaire['idproprio']."' 
+                    echo "<a href='index.php?page=3&action=edit&idproprio=".$unProprietaire['idproprio']."' 
                            class='btn btn-warning btn-sm'>
                            <i class='bi bi-pencil'></i>
                           </a>";

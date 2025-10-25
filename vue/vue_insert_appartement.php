@@ -46,7 +46,7 @@
 
             <?= ($appartement == null)
                 ? ''
-                : '<input type="hidden" name="idappart" value="' . $laClasse['idappart'] . '">' ?>
+                : '<input type="hidden" name="idappart" value="' . $appartement['idappart'] . '">' ?>
         </div>
 
         <!-- Partie image -->

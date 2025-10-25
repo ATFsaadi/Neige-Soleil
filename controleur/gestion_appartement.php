@@ -1,46 +1,51 @@
-<title> Gestion des appartement </title>
+<title>Gestion des Appartements</title>
 
 <?php
 $appartement = null;
-if (isset($_GET['action']) && isset($_GET['idappart'])) {
-	$action = $_GET['action'];
-	$idappart = $_GET['idappart'];
 
-	switch ($action) {
-		case "sup":
-			$unControleur->delete_appartement($idappart);
-			break;
-		case "edit":
-			$appartement = $unControleur->selectWhere_appartement($idappart);
-			break;
-	}
+// Vérifier si action edit ou sup existe
+if (isset($_GET['action']) && isset($_GET['idappart'])) {
+    $action = $_GET['action'];
+    $idappart = (int)$_GET['idappart'];
+
+    switch ($action) {
+        case "sup":
+            $unControleur->delete_appartement($idappart);
+            header("Location: index.php?page=2");
+            exit();
+        case "edit":
+            $appartement = $unControleur->selectWhere_appartement($idappart);
+            break;
+    }
 }
+
 // Récupérer tous les propriétaires pour le <select>
 $proprietaires = $unControleur->selectAll_proprietaires();
 
+// Formulaire ajout/modification
 require_once("vue/vue_insert_appartement.php");
 
-//ajout appartement
+// Ajout appartement
 if (isset($_POST['Valider'])) {
-	$unControleur->insert_appartement($_POST);
-	echo '<div style="text-align:center; color:green; font-weight:bold; font-family:Arial; margin-top:10px;">&#10004; Insertion réussie.</div>';
+    $unControleur->insert_appartement($_POST);
+    echo '<div style="text-align:center; color:green; font-weight:bold; font-family:Arial; margin-top:10px;">&#10004; Insertion réussie.</div>';
 }
 
-//modifier un appartement
+// Modification appartement
 if (isset($_POST['Modifier'])) {
-	$unControleur->update_appartement($_POST);
-	//recharger la page 
-	header("Location: index.php?page=2");
+    $unControleur->update_appartement($_POST);
+    header("Location: index.php?page=2");
+    exit();
 }
 
+// Filtrer les appartements
 if (isset($_POST['Filtrer'])) {
-	//filtrer les appartements par un like sur les champs 
-	$filtre = $_POST['filtre'];
-	$lesAppartements = $unControleur->selectLike_appartement($filtre);
+    $filtre = $_POST['filtre'];
+    $lesAppartements = $unControleur->selectLike_appartement($filtre);
 } else {
-	//afficher toutes les appartements 
-	$lesAppartements = $unControleur->selectAll_appartements();
+    $lesAppartements = $unControleur->selectAll_appartements();
 }
 
+// Affichage liste
 require_once("vue/vue_select_appartement.php");
 ?>

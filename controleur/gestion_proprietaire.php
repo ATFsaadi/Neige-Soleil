@@ -2,19 +2,21 @@
 
 <?php
 	$Proprietaire = null; 
-	if (isset($_GET['action']) && isset($_GET['idappart'])){
-		$action = $_GET['action']; 
-		$idappart = $_GET['idappart'];
+		if (isset($_GET['action']) && isset($_GET['idproprio'])){
+			$action = $_GET['action']; 
+			$idproprio = (int)$_GET['idproprio'];
 
-		switch ($action){
-			case "sup"  :
-				$unControleur->delete_Proprietaire($idappart); 
-				break;
-			case "edit" : 
-				$Proprietaire = $unControleur->selectWhere_Proprietaire($idappart); 
-				break;
+			switch ($action){
+				case "sup":
+					$unControleur->delete_proprietaire($idproprio); 
+					header("Location: index.php?page=3");
+					exit();
+				case "edit":
+					$Proprietaire = $unControleur->selectWhere_proprietaire($idproprio); 
+					break;
+			}
 		}
-	}
+
 	// Récupérer tous les propriétaires pour le <select>
 	$proprietaires = $unControleur->selectAll_proprietaires();
 
@@ -28,9 +30,9 @@
 
 	//modifier un Proprietaire
 	if(isset($_POST['Modifier'])){
-		$unControleur->update_Proprietaire ($_POST);
-		//recharger la page 
-		header("Location: index.php?page=2");
+    $unControleur->update_Proprietaire($_POST);
+    header("Location: index.php?page=3");
+    exit();
 	}	
 
 	if(isset($_POST['Filtrer'])){

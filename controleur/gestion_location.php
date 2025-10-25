@@ -1,20 +1,21 @@
 <title>Gestion des Locations</title>
 
 <?php
-// Initialisation
 $location = null;
 
 // Gestion des actions (supprimer / éditer)
 if (isset($_GET['action']) && isset($_GET['idlocation'])) {
     $action = $_GET['action'];
-    $idlocation = $_GET['idlocation'];
+    $idlocation = (int)$_GET['idlocation'];
 
-    // Suppression
     switch ($action) {
         case "sup":
             $unControleur->delete_location($idlocation);
             header("Location: index.php?page=5");
             exit;
+        case "edit":
+            $location = $unControleur->selectWhere_location($idlocation);
+            break;
     }
 }
 
@@ -22,31 +23,22 @@ if (isset($_GET['action']) && isset($_GET['idlocation'])) {
 $appartements = $unControleur->selectAll_appartements();
 $clients = $unControleur->selectAll_clients();
 
-// Affichage du formulaire d'insertion
+// Affichage du formulaire d'insertion / modification
 require_once("vue/vue_insert_location.php");
 
 // Ajouter une nouvelle location
 if (isset($_POST['Valider'])) {
-    if (isset($_POST['idappart'], $_POST['idclient'], $_POST['dateDebut'], $_POST['dateFin'], $_POST['description'])) {
-        $unControleur->insert_location($_POST);
-
-        // Message de confirmation
-        echo '<div style="text-align:center; color:green; font-weight:bold; font-family:Arial; margin-top:10px;">
-                &#10004; Insertion réussie.
-              </div>';
-
-        // Recharger la liste des locations
-        $leslocations = $unControleur->selectAll_locations();
-    }
+    $unControleur->insert_location($_POST);
+    echo '<div style="text-align:center; color:green; font-weight:bold; font-family:Arial; margin-top:10px;">
+            &#10004; Insertion réussie.
+          </div>';
 }
 
 // Modifier une location existante
 if (isset($_POST['Modifier'])) {
-    if (isset($_POST['idlocation'], $_POST['idappart'], $_POST['idclient'], $_POST['dateDebut'], $_POST['dateFin'], $_POST['description'])) {
-        $unControleur->update_location($_POST);
-        header("Location: index.php?page=5");
-        exit;
-    }
+    $unControleur->update_location($_POST);
+    header("Location: index.php?page=5");
+    exit;
 }
 
 // Filtrer les locations
