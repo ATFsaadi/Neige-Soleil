@@ -4,7 +4,7 @@ class Modele {
 
     // Constructeur : connexion à la base de données
     public function __construct() {
-        $url = "mysql:host=localhost;dbname=NsImmo";
+        $url = "mysql:host=localhost;dbname=ns";
         $user = "root";
         $mdp = "";
         try { 

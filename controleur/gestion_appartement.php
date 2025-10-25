@@ -22,8 +22,6 @@ if (isset($_GET['action']) && isset($_GET['idappart'])) {
 // Récupérer tous les propriétaires pour le <select>
 $proprietaires = $unControleur->selectAll_proprietaires();
 
-// Formulaire ajout/modification
-require_once("vue/vue_insert_appartement.php");
 
 // Ajout appartement
 if (isset($_POST['Valider'])) {
@@ -47,5 +45,7 @@ if (isset($_POST['Filtrer'])) {
 }
 
 // Affichage liste
+require_once("vue/vue_insert_appartement.php");
 require_once("vue/vue_select_appartement.php");
+
 ?>

@@ -2,7 +2,8 @@
     <form method="post" class="form-with-image">
         <!-- Partie formulaire -->
         <div class="form-fields">
-            <h3 class="text-center mb-4">Ajout d'un appartement</h3>
+           <h3 class="text-center mb-4"><?= ($appartement == null) ? "Ajout un appartement" : "Modification d'un appartement" ?></h3>
+
 
             <div class="form-group">
                 <input type="text" id="adresse" name="adresse" placeholder=" "
@@ -51,7 +52,7 @@
 
         <!-- Partie image -->
         <div class="form-image">
-            <img src="images/design/img3.jpg" alt="Ajout appartement">
+            <img src="images/design/appartement.jpg" alt="Ajout appartement">
         </div>
     </form>
 </div>

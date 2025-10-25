@@ -44,7 +44,7 @@
 
         <!-- Partie image -->
         <div class="form-image">
-            <img src="images/design/img2.jpg" alt="Ajout client">
+            <img src="images/design/client.jpg" alt="Ajout client">
         </div>
     </form>
 </div>

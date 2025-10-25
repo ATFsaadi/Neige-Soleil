@@ -23,9 +23,6 @@ if (isset($_GET['action']) && isset($_GET['idlocation'])) {
 $appartements = $unControleur->selectAll_appartements();
 $clients = $unControleur->selectAll_clients();
 
-// Affichage du formulaire d'insertion / modification
-require_once("vue/vue_insert_location.php");
-
 // Ajouter une nouvelle location
 if (isset($_POST['Valider'])) {
     $unControleur->insert_location($_POST);
@@ -50,5 +47,6 @@ if (isset($_POST['Filtrer']) && !empty($_POST['filtre'])) {
 }
 
 // Affichage de la liste des locations
+require_once("vue/vue_insert_location.php");
 require_once("vue/vue_select_location.php");
 ?>
