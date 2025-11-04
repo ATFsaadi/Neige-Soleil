@@ -43,18 +43,19 @@ class Modele {
         $stmt->execute([":email" => $email]);
         return $stmt->fetch(PDO::FETCH_ASSOC);
     }
+public function insert_appartement($tab) {
+    $requete = "INSERT INTO Appartement (idappart, adresse, surface, designation, idproprio, image)
+                VALUES (null, :adresse, :surface, :designation, :idproprio, :image)";
+    $exec = $this->unPdo->prepare($requete);
+    $exec->execute([
+        ":adresse" => $tab['adresse'],
+        ":surface" => $tab['surface'],
+        ":designation" => $tab['designation'],
+        ":idproprio" => $tab['idproprio'],
+        ":image" => $tab['image'] ?? null  
+    ]);
+}
 
-    // Gestion des Appartements
-    public function insert_appartement($tab) {
-        $requete = "INSERT INTO Appartement VALUES (null, :adresse, :surface, :designation, :idproprio)";
-        $exec = $this->unPdo->prepare($requete);
-        $exec->execute([
-            ":adresse" => $tab['adresse'],
-            ":surface" => $tab['surface'],
-            ":designation" => $tab['designation'],
-            ":idproprio" => $tab['idproprio']
-        ]);
-    }
 
     public function selectAll_appartements() {
         $requete = "SELECT * FROM appartement";
@@ -76,19 +77,22 @@ class Modele {
         $exec->execute([":idappart" => $idappart]);
     }
 
-    public function update_appartement($tab) {
-        $requete = "UPDATE appartement 
-                    SET adresse = :adresse, surface = :surface, designation = :designation, idproprio = :idproprio 
-                    WHERE idappart = :idappart";
-        $exec = $this->unPdo->prepare($requete);
-        $exec->execute([
-            ":idappart" => $tab['idappart'],
-            ":adresse" => $tab['adresse'],
-            ":surface" => $tab['surface'],
-            ":designation" => $tab['designation'],
-            ":idproprio" => $tab['idproprio']
-        ]);
-    }
+   public function update_appartement($tab) {
+    $requete = "UPDATE appartement 
+                SET adresse = :adresse, surface = :surface, designation = :designation, 
+                    idproprio = :idproprio, image = :image
+                WHERE idappart = :idappart";
+    $exec = $this->unPdo->prepare($requete);
+    $exec->execute([
+        ":idappart" => $tab['idappart'],
+        ":adresse" => $tab['adresse'],
+        ":surface" => $tab['surface'],
+        ":designation" => $tab['designation'],
+        ":idproprio" => $tab['idproprio'],
+        ":image" => $tab['image'] ?? null
+    ]);
+}
+
 
     public function selectWhere_appartement($idappart) {
         $requete = "SELECT * FROM appartement WHERE idappart = :idappart";

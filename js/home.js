@@ -1,21 +1,41 @@
 // === Données & éléments ===
 const cardsContainer = document.getElementById('cards');
-const apartments = JSON.parse(cardsContainer.dataset.apartments || "[]");
+let apartments = [];
+
+try {
+  apartments = JSON.parse(cardsContainer.dataset.apartments || "[]");
+} catch (e) {
+  console.error("Erreur parsing JSON appartements:", e);
+  apartments = [];
+}
 
 const modal = document.getElementById('modal');
 const modalTitle = document.getElementById('modalTitle');
 const modalBody = document.getElementById('modalBody');
 
-const yearSpan = document.getElementById('year');
-if (yearSpan) yearSpan.textContent = new Date().getFullYear();
-
 let itemsPerPage = 6;
 let currentPage = 1;
+let filteredApartments = apartments;
+
+// === Fonction sécurisée pour récupérer la première image ===
+function getFirstImage(a) {
+  if (!a.images || !Array.isArray(a.images) || a.images.length === 0) {
+    return 'images/biens/appart-placeholder.jpg';
+  }
+
+  const first = a.images[0];
+
+  if (typeof first === 'string' && first.trim() !== '') return first;
+  if (typeof first === 'object' && first.url && first.url.trim() !== '') return first.url;
+
+  return 'images/biens/appart-placeholder.jpg';
+}
 
 // === Rendu des cartes ===
 function renderCards(list) {
   cardsContainer.innerHTML = '';
-  if (list.length === 0) {
+
+  if (!list || list.length === 0) {
     cardsContainer.innerHTML = `<p class="muted" style="padding:12px;text-align:center">Aucun appartement trouvé.</p>`;
     return;
   }
@@ -24,7 +44,7 @@ function renderCards(list) {
     const div = document.createElement('article');
     div.className = 'card fade-in';
     div.innerHTML = `
-      <img src="${a.image || 'images/biens/appart-placeholder.jpg'}" alt="${a.designation}" loading="lazy" />
+      <img src="${getFirstImage(a)}" alt="${a.designation}" loading="lazy" />
       <div class="card-body">
         <div class="title-row">
           <div>
@@ -47,13 +67,11 @@ renderCards(apartments.slice(0, itemsPerPage));
 // === Pagination / Charger plus ===
 function loadMore() {
   currentPage++;
-  const visible = apartments.slice(0, currentPage * itemsPerPage);
+  const visible = filteredApartments.slice(0, currentPage * itemsPerPage);
   renderCards(visible);
 
   const loadBtn = document.querySelector('button[onclick="loadMore()"]');
-  if (visible.length >= apartments.length && loadBtn) {
-    loadBtn.style.display = 'none';
-  }
+  if (visible.length >= filteredApartments.length && loadBtn) loadBtn.style.display = 'none';
 }
 
 // === Modal ===
@@ -63,7 +81,7 @@ function openModal(id) {
 
   modalTitle.textContent = a.designation;
   modalBody.innerHTML = `
-    <img src="${a.image || 'images/biens/appart-placeholder.jpg'}" alt="${a.designation}" style="width:100%;height:320px;object-fit:cover;border-bottom:1px solid #f1f5f9" />
+    <img src="${getFirstImage(a)}" alt="${a.designation}" style="width:100%;height:320px;object-fit:cover;border-bottom:1px solid #f1f5f9" />
     <div style="padding:12px 0">
       <p><strong>Adresse :</strong> ${a.adresse}</p>
       <p><strong>Surface :</strong> ${a.surface} m²</p>
@@ -93,10 +111,10 @@ function applyFilters() {
   const q = document.getElementById('q').value.trim().toLowerCase();
   const type = document.getElementById('type').value;
 
-  let filtered = apartments.filter(a => {
-    const text = (a.designation + ' ' + a.adresse).toLowerCase();
+  filteredApartments = apartments.filter(a => {
+    const text = ((a.designation || '') + ' ' + (a.adresse || '')).toLowerCase();
     const matchQ = !q || text.includes(q);
-    const surface = parseFloat(a.surface);
+    const surface = parseFloat(a.surface) || 0;
 
     let matchType = true;
     if (type === 'studio') matchType = surface <= 30;
@@ -107,14 +125,18 @@ function applyFilters() {
   });
 
   currentPage = 1;
-  renderCards(filtered.slice(0, itemsPerPage));
+  renderCards(filteredApartments.slice(0, itemsPerPage));
+
+  // Mettre à jour le compteur
+  const countSpan = document.querySelector('.home-list-header .muted');
+  if (countSpan) countSpan.textContent = `${filteredApartments.length} résultats`;
 
   const loadBtn = document.querySelector('button[onclick="loadMore()"]');
-  if (filtered.length > itemsPerPage && loadBtn) loadBtn.style.display = '';
+  if (filteredApartments.length > itemsPerPage && loadBtn) loadBtn.style.display = '';
   else if (loadBtn) loadBtn.style.display = 'none';
 }
 
-// === Scroll fluide ===
+// === Scroll fluide (optionnel) ===
 function scrollToSection(id) {
   document.getElementById(id)?.scrollIntoView({ behavior: 'smooth', block: 'start' });
 }
