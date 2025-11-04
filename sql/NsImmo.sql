@@ -142,3 +142,24 @@ INSERT INTO Utilisateur (nom, prenom, email, mdp, role) VALUES
 ('Cherifi', 'Sofia', 'sofia.cherifi@gmail.com', 'mdp123', 'client'),
 ('Mammeri', 'Sami', 'sami.mammeri@gmail.com', 'mdp123', 'client'),
 ('Aït Ouali', 'Meriem', 'meriem.aitouali@gmail.com', 'mdp123', 'agent');
+
+ALTER TABLE appartement ADD COLUMN image VARCHAR(255);
+
+
+
+UPDATE Appartement SET image = 'images/biens/appart1.jpg' WHERE idappart = 1;
+UPDATE Appartement SET image = 'images/biens/appart2.jpg' WHERE idappart = 2;
+UPDATE Appartement SET image = 'images/biens/appart3.jpg' WHERE idappart = 3;
+UPDATE Appartement SET image = 'images/biens/appart4.jpg' WHERE idappart = 4;
+UPDATE Appartement SET image = 'images/biens/appart5.jpg' WHERE idappart = 5;
+UPDATE Appartement SET image = 'images/biens/appart6.jpg' WHERE idappart = 6;
+UPDATE Appartement SET image = 'images/biens/appart7.jpg' WHERE idappart = 7;
+UPDATE Appartement SET image = 'images/biens/appart8.jpg' WHERE idappart = 8;
+UPDATE Appartement SET image = 'images/biens/appart9.jpg' WHERE idappart = 9;
+UPDATE Appartement SET image = 'images/biens/appart10.jpg' WHERE idappart = 10;
+UPDATE Appartement SET image = 'images/biens/appart11.jpg' WHERE idappart = 11;
+UPDATE Appartement SET image = 'images/biens/appart12.jpg' WHERE idappart = 12;
+UPDATE Appartement SET image = 'images/biens/appart13.jpg' WHERE idappart = 13;
+UPDATE Appartement SET image = 'images/biens/appart14.jpg' WHERE idappart = 14;
+UPDATE Appartement SET image = 'images/biens/appart15.jpg' WHERE idappart = 15;
+

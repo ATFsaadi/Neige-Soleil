@@ -1,5 +1,9 @@
 <?php
 session_start();
+
+print_r($_SESSION);
+
+
 require_once("controleur/controleur.class.php");
 $unControleur = new Controleur();
 
@@ -15,6 +19,7 @@ $page = isset($_GET["page"]) ? $_GET["page"] : 1;
     <link rel="stylesheet" href="styles/style.css">
     <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
     <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.10.5/font/bootstrap-icons.css" rel="stylesheet">
+    <link rel="stylesheet" href="styles/home.css">
 </head>
 
 <body class="bg-light">
@@ -39,10 +44,12 @@ $page = isset($_GET["page"]) ? $_GET["page"] : 1;
 <div class="container my-3">
     <div class="d-flex flex-wrap justify-content-center gap-3">
         <a href="index.php?page=1" class="btn-dashboard">Accueil</a>
+        <?php  if($_SESSION['role']=='admin'):?>
         <a href="index.php?page=2" class="btn-dashboard">Appartements</a>
         <a href="index.php?page=3" class="btn-dashboard">Propriétaires</a>
         <a href="index.php?page=4" class="btn-dashboard">Clients</a>
         <a href="index.php?page=5" class="btn-dashboard">Locations</a>
+        <?php endif;?>
     </div>
 </div>
 <?php endif; ?>
@@ -61,7 +68,7 @@ if ($page === "inscription") {
     require_once("vue/vue_connexion.php");
     echo '</div>';
 
-    if (isset($_POST['Connexion'])) {
+    if (isset($_POST['Connexion']))  {
     $email = $_POST['email'];
     $mdp   = $_POST['mdp'];
     $unUser = $unControleur->getModele()->select_user_by_email($email);
@@ -75,7 +82,8 @@ if ($page === "inscription") {
             $_SESSION['email']  = $unUser['email'];
             $_SESSION['nom']    = $unUser['nom'];
             $_SESSION['prenom'] = $unUser['prenom'];
-
+            $_SESSION['role'] = $unUser['role'];
+            
             header("Location: index.php?page=1");
             exit;
         } else {
