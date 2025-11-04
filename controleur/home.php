@@ -1,9 +1,8 @@
 <?php
-
 require_once("controleur/controleur.class.php");
 $unControleur = new Controleur();
 
-// Message de bienvenue
+// message de bienvenue
 if (isset($_SESSION['prenom'], $_SESSION['nom'])) {
     echo "<p class='home-welcome'>Bienvenue, " . 
         htmlspecialchars($_SESSION['prenom']) . " " . 
@@ -12,25 +11,31 @@ if (isset($_SESSION['prenom'], $_SESSION['nom'])) {
     echo "<p class='home-welcome'>Bienvenue, invité !</p>";
 }
 
-// Récupérer les appartements
+// récupérer les appartements
 $lesAppartements = $unControleur->selectAll_appartements();
 
-// Décoder les images JSON
+// décoder et normaliser les images
 $lesAppartements = array_map(function($a){
-    // Toujours mettre un tableau pour JS
-    $a['images'] = !empty($a['image']) ? [$a['image']] : [];
+    $a['images'] = [];
+    if (!empty($a['image'])) {
+        $decoded = json_decode($a['image'], true);
+        if (is_array($decoded)) {
+            $a['images'] = $decoded;
+        } else {
+            $a['images'] = array_map('trim', explode(',', $a['image']));
+        }
+    }
     return $a;
 }, $lesAppartements);
-
 ?>
 
 <div class="home-container">
 
-  <!-- HERO / FILTRE -->
+  <!-- filtre -->
   <section class="home-hero">
     <div class="home-hero-content">
       <h1 class="home-title">Trouvez votre prochain appartement</h1>
-      <p class="home-subtitle">Filtrez par quartier, budget, nombre de pièces et plus.</p>
+    
       <form class="home-search" onsubmit="event.preventDefault(); applyFilters();">
         <input id="q" placeholder="Ville, quartier ou mot-clé" />
         <select id="type">
@@ -44,7 +49,7 @@ $lesAppartements = array_map(function($a){
     </div>
   </section>
 
-  <!-- LISTE DES APPARTEMENTS -->
+  <!-- liste d'appartement -->
   <section id="listings" class="home-listings">
     <div class="home-list-header">
       <h2>Appartements disponibles</h2>
@@ -60,7 +65,7 @@ $lesAppartements = array_map(function($a){
     </div>
   </section>
 
-  <!-- CONTACT -->
+  <!-- contact -->
   <section id="contact" class="home-contact">
     <div class="home-contact-card">
       <h3>Contactez-nous</h3>
@@ -82,7 +87,7 @@ $lesAppartements = array_map(function($a){
 
 </div>
 
-<!-- MODAL -->
+<!-- modal -->
 <div id="modal" class="modal" role="dialog" aria-modal="true" aria-hidden="true">
   <div class="modal-card">
     <div class="modal-header">
@@ -93,7 +98,6 @@ $lesAppartements = array_map(function($a){
   </div>
 </div>
 
-<!-- JS externe -->
 <script src="js/home.js" defer></script>
 </body>
 </html>

@@ -1,6 +1,5 @@
 <div class="container">
     <form method="post" class="form-with-image">
-        <!-- Partie formulaire -->
         <div class="form-fields">
             <h2>Inscription</h2>
 
@@ -34,7 +33,6 @@
             </p>
         </div>
 
-        <!-- Partie image -->
         <div class="form-image">
             <img src="images/design/singup.webp" alt="Image inscription">
         </div>

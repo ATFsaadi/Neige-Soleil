@@ -3,7 +3,7 @@
 <?php
 $location = null;
 
-// Gestion des actions (supprimer / éditer)
+// gestion des actions (supprimer / éditer)
 if (isset($_GET['action']) && isset($_GET['idlocation'])) {
     $action = $_GET['action'];
     $idlocation = (int)$_GET['idlocation'];
@@ -19,11 +19,11 @@ if (isset($_GET['action']) && isset($_GET['idlocation'])) {
     }
 }
 
-// Récupérer toutes les appartements et clients pour les <select>
+// récupérer toutes les appartements et clients pour les <select>
 $appartements = $unControleur->selectAll_appartements();
 $clients = $unControleur->selectAll_clients();
 
-// Ajouter une nouvelle location
+// ajouter une nouvelle location
 if (isset($_POST['Valider'])) {
     $unControleur->insert_location($_POST);
     echo '<div style="text-align:center; color:green; font-weight:bold; font-family:Arial; margin-top:10px;">
@@ -31,14 +31,14 @@ if (isset($_POST['Valider'])) {
           </div>';
 }
 
-// Modifier une location existante
+// modifier une location existante
 if (isset($_POST['Modifier'])) {
     $unControleur->update_location($_POST);
     header("Location: index.php?page=5");
     exit;
 }
 
-// Filtrer les locations
+// filtrer les locations
 if (isset($_POST['Filtrer']) && !empty($_POST['filtre'])) {
     $filtre = $_POST['filtre'];
     $leslocations = $unControleur->selectLike_location($filtre);
@@ -46,7 +46,6 @@ if (isset($_POST['Filtrer']) && !empty($_POST['filtre'])) {
     $leslocations = $unControleur->selectAll_locations();
 }
 
-// Affichage de la liste des locations
 require_once("vue/vue_insert_location.php");
 require_once("vue/vue_select_location.php");
 ?>

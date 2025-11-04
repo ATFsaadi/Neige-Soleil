@@ -24,7 +24,7 @@ $page = isset($_GET["page"]) ? $_GET["page"] : 1;
 
 <body class="bg-light">
 
-<!-- ===== HEADER ===== -->
+<!--  HEADER  -->
 <header class="header-main d-flex justify-content-between align-items-center py-3 px-4">
     <div class="d-flex align-items-center gap-3">
         <a href="index.php?page=1" class="logo-link">
@@ -39,7 +39,7 @@ $page = isset($_GET["page"]) ? $_GET["page"] : 1;
     <?php endif; ?>
 </header>
 
-<!-- ===== NAVIGATION ===== -->
+<!--  NAVIGATION  -->
 <?php if(isset($_SESSION['email'])): ?>
 <div class="container my-3">
     <div class="d-flex flex-wrap justify-content-center gap-3">
@@ -54,15 +54,15 @@ $page = isset($_GET["page"]) ? $_GET["page"] : 1;
 </div>
 <?php endif; ?>
 
-<!-- ===== CONTENU PRINCIPAL ===== -->
+<!--  CONTENU PRINCIPAL  -->
 <main class="container my-5">
 <?php
-// Page d'inscription
+// page d'inscription
 if ($page === "inscription") {
     require_once("controleur/gestion_inscription.php");
     require_once("vue/vue_inscription.php");
 
-// Formulaire de connexion si non connecté
+// formulaire de connexion si non connecté
 } elseif (!isset($_SESSION['email'])) {
     echo '<div class="d-flex justify-content-center align-items-center" style="min-height: 60vh;">';
     require_once("vue/vue_connexion.php");
@@ -93,7 +93,7 @@ if ($page === "inscription") {
 }
 
 
-// Pages après connexion
+// pages après connexion
 } else {
     switch($page){
         case 1: require_once("controleur/home.php"); break;
@@ -112,10 +112,10 @@ if ($page === "inscription") {
 ?>
 </main>
 
-<!-- ===== FOOTER ===== -->
+<!--  footer  -->
 <footer class="footer-main text-center py-3">
     &copy; <?= date('Y') ?> Neige & Soleil. Tous droits réservés.
-    <img src="images/design/footer.png" width="50" alt="">
+    <img src="images/design/logoo.png" width="50" alt="">
 </footer>
 </body>
 </html>

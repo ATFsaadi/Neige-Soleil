@@ -42,7 +42,6 @@
             <?php endif; ?>
         </div>
 
-        <!-- Partie image -->
         <div class="form-image">
             <img src="images/design/client.jpg" alt="Ajout client">
         </div>

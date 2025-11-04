@@ -17,7 +17,7 @@
 			}
 		}
 
-	// Récupérer tous les propriétaires pour le <select>
+	// récupérer tous les propriétaires pour le <select>
 	$proprietaires = $unControleur->selectAll_proprietaires();
 
 	require_once ("vue/vue_insert_Proprietaire.php");

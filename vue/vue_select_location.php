@@ -1,6 +1,4 @@
 <h3 class="text-center mb-4">Liste des Locations</h3>
-
-<!-- Formulaire de filtrage par description -->
 <form method="post" class="container mt-3 p-4 border rounded shadow" style="max-width: 600px;">
     <div class="input-group mb-3">
         <input type="text" name="filtre" class="form-control" placeholder="Filtrer par description...">

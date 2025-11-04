@@ -1,4 +1,4 @@
-// === Données & éléments ===
+//  Initialisation et Données
 const cardsContainer = document.getElementById('cards');
 let apartments = [];
 
@@ -12,26 +12,26 @@ try {
 const modal = document.getElementById('modal');
 const modalTitle = document.getElementById('modalTitle');
 const modalBody = document.getElementById('modalBody');
+const loadMoreBtn = document.getElementById('loadMoreBtn');
 
 let itemsPerPage = 6;
 let currentPage = 1;
 let filteredApartments = apartments;
 
-// === Fonction sécurisée pour récupérer la première image ===
+//  Attachement de l'événement CLICK au bouton "Charger plus"
+if (loadMoreBtn) {
+    loadMoreBtn.addEventListener('click', loadMore);
+}
+
+//  Gestion Image par Défaut
 function getFirstImage(a) {
   if (!a.images || !Array.isArray(a.images) || a.images.length === 0) {
     return 'images/biens/appart-placeholder.jpg';
   }
-
-  const first = a.images[0];
-
-  if (typeof first === 'string' && first.trim() !== '') return first;
-  if (typeof first === 'object' && first.url && first.url.trim() !== '') return first.url;
-
-  return 'images/biens/appart-placeholder.jpg';
+  return a.images[0].trim() || 'images/biens/appart-placeholder.jpg';
 }
 
-// === Rendu des cartes ===
+//  Rendu des Cartes (Liste)
 function renderCards(list) {
   cardsContainer.innerHTML = '';
 
@@ -61,38 +61,60 @@ function renderCards(list) {
   });
 }
 
-// === Initial render ===
+//  Affichage Initial
 renderCards(apartments.slice(0, itemsPerPage));
 
-// === Pagination / Charger plus ===
+//  Pagination : Charger Plus
 function loadMore() {
   currentPage++;
   const visible = filteredApartments.slice(0, currentPage * itemsPerPage);
   renderCards(visible);
 
-  const loadBtn = document.querySelector('button[onclick="loadMore()"]');
-  if (visible.length >= filteredApartments.length && loadBtn) loadBtn.style.display = 'none';
+  if (visible.length >= filteredApartments.length && loadMoreBtn) {
+    loadMoreBtn.style.display = 'none';
+  } else if (loadMoreBtn) {
+    loadMoreBtn.style.display = '';
+  }
 }
 
-// === Modal ===
+//  Modale : Ouverture et Affichage Multi-Images
 function openModal(id) {
   const a = apartments.find(x => x.idappart === id);
   if (!a) return;
 
+  const imagesArray = Array.isArray(a.images) ? a.images : [];
+
   modalTitle.textContent = a.designation;
+  let imagesHtml = '';
+
+  if (imagesArray.length > 0) {
+    imagesHtml += '<div class="modal-gallery">';
+    imagesArray.forEach((src, index) => {
+      src = src.trim() || 'images/biens/appart-placeholder.jpg';
+      imagesHtml += `<img src="${src}" alt="${a.designation} - image ${index + 1}" />`;
+    });
+    imagesHtml += '</div>';
+  } else {
+    imagesHtml += `<img src="images/biens/appart-placeholder.jpg" 
+                        alt="${a.designation}" 
+                        style="width:100%;height:250px;object-fit:cover;border-bottom:1px solid #f1f5f9" />`;
+  }
+
   modalBody.innerHTML = `
-    <img src="${getFirstImage(a)}" alt="${a.designation}" style="width:100%;height:320px;object-fit:cover;border-bottom:1px solid #f1f5f9" />
-    <div style="padding:12px 0">
-      <p><strong>Adresse :</strong> ${a.adresse}</p>
-      <p><strong>Surface :</strong> ${a.surface} m²</p>
-      <p><strong>ID Propriétaire :</strong> ${a.idproprio}</p>
-    </div>
+      ${imagesHtml}
+      <div>
+          <p><strong>Adresse :</strong> ${a.adresse}</p>
+          <p><strong>Surface :</strong> ${a.surface} m²</p>
+          <p><strong>ID Propriétaire :</strong> ${a.idproprio}</p>
+      </div>
   `;
+
   modal.classList.add('open');
   modal.setAttribute('aria-hidden', 'false');
   document.body.style.overflow = 'hidden';
 }
 
+//  Modale : Fermeture
 function closeModal() {
   modal.classList.remove('open');
   modal.setAttribute('aria-hidden', 'true');
@@ -106,7 +128,7 @@ window.addEventListener('keydown', (e) => {
   if (e.key === 'Escape' && modal.classList.contains('open')) closeModal();
 });
 
-// === Filtres ===
+//  Logique des Filtres
 function applyFilters() {
   const q = document.getElementById('q').value.trim().toLowerCase();
   const type = document.getElementById('type').value;
@@ -127,16 +149,17 @@ function applyFilters() {
   currentPage = 1;
   renderCards(filteredApartments.slice(0, itemsPerPage));
 
-  // Mettre à jour le compteur
   const countSpan = document.querySelector('.home-list-header .muted');
   if (countSpan) countSpan.textContent = `${filteredApartments.length} résultats`;
 
-  const loadBtn = document.querySelector('button[onclick="loadMore()"]');
-  if (filteredApartments.length > itemsPerPage && loadBtn) loadBtn.style.display = '';
-  else if (loadBtn) loadBtn.style.display = 'none';
+  if (filteredApartments.length > itemsPerPage && loadMoreBtn) {
+    loadMoreBtn.style.display = '';
+  } else if (loadMoreBtn) {
+    loadMoreBtn.style.display = 'none';
+  }
 }
 
-// === Scroll fluide (optionnel) ===
+//  Navigation
 function scrollToSection(id) {
   document.getElementById(id)?.scrollIntoView({ behavior: 'smooth', block: 'start' });
 }

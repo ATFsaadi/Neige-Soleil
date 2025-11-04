@@ -1,6 +1,5 @@
 <div class="container">
     <form method="post" enctype="multipart/form-data" class="form-with-image" style="display:flex; gap:20px;">
-        <!-- Partie formulaire -->
         <div class="form-fields" style="flex:1;">
             <h3 class="text-center mb-4"><?= ($appartement == null) ? "Ajouter un appartement" : "Modifier l'appartement" ?></h3>
 
@@ -34,12 +33,22 @@
                 <label for="idproprio">Propriétaire :</label>
             </div>
 
-            <!-- Input pour l'image de l'appartement -->
+            <!-- image de l'appartement -->
             <div class="form-group mt-3">
-                <input type="file" id="image" name="image" accept="image/*" class="form-control mb-2">
+                <input type="file" id="image" name="image[]" accept="image/*" multiple>
                 <?php if($appartement && !empty($appartement['image'])): ?>
-                    <img src="<?= htmlspecialchars($appartement['image']) ?>" alt="Image actuelle" style="width:200px; border:1px solid #ccc; padding:2px;">
-                <?php endif; ?>
+    <div class="mt-2 d-flex flex-wrap">
+        <?php 
+        $images = explode(',', $appartement['image']);
+        foreach ($images as $img): 
+        ?>
+            <img src="<?= htmlspecialchars($img) ?>" 
+                 alt="Appartement" 
+                 style="width:100px; margin:5px; border:1px solid #ccc; padding:2px;">
+        <?php endforeach; ?>
+    </div>
+<?php endif; ?>
+
             </div>
 
             <div class="d-flex mt-3">
@@ -53,8 +62,7 @@
 
             <?= ($appartement == null) ? '' : '<input type="hidden" name="idappart" value="' . $appartement['idappart'] . '">' ?>
         </div>
-
-        <!-- Image décorative du site (toujours à droite) -->
+        
         <div class="form-image" style="width:250px; text-align:center;">
             <img src="images/design/appartement.jpg" alt="Design site" style="width:100%; border:1px solid #ccc; padding:2px;">
         </div>

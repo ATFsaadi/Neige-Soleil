@@ -3,7 +3,7 @@
 <?php
 $Client = null; 
 
-// Vérifier si action edit ou sup existe
+// vérifier si action edit ou sup existe
 if (isset($_GET['action']) && isset($_GET['idclient'])) {
     $action = $_GET['action']; 
     $idclient = (int)$_GET['idclient'];
@@ -11,7 +11,7 @@ if (isset($_GET['action']) && isset($_GET['idclient'])) {
     switch ($action) {
         case "sup":
             $unControleur->delete_Client($idclient); 
-            header("Location: index.php?page=4"); // adapte selon ta pagination
+            header("Location: index.php?page=4");
             exit();
         case "edit":
             $Client = $unControleur->selectWhere_Client($idclient); 
@@ -19,26 +19,26 @@ if (isset($_GET['action']) && isset($_GET['idclient'])) {
     }
 }
 
-// Récupérer tous les clients pour le <select> si besoin
+// récupérer tous les clients
 $clients = $unControleur->selectAll_Clients();
 
-// Affichage du formulaire
+// affichage du formulaire
 require_once("vue/vue_insert_client.php");
 
-// Ajout Client
+// ajout Client
 if (isset($_POST['Valider'])) {
     $unControleur->insert_Client($_POST);
     echo '<div style="text-align:center; color:green; font-weight:bold; font-family:Arial; margin-top:10px;">&#10004; Insertion réussie.</div>';
 }
 
-// Modification Client
+// modification Client
 if (isset($_POST['Modifier'])) {
     $unControleur->update_Client($_POST);
     header("Location: index.php?page=4");
     exit();
 }
 
-// Filtrer les clients
+// filtrer les clients
 if (isset($_POST['Filtrer'])) {
     $filtre = $_POST['filtre']; 
     $lesClients = $unControleur->selectLike_Client($filtre);
@@ -46,6 +46,5 @@ if (isset($_POST['Filtrer'])) {
     $lesClients = $unControleur->selectAll_Clients();
 }
 
-// Affichage de la liste des clients
 require_once("vue/vue_select_client.php"); 
 ?>
