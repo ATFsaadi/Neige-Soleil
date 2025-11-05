@@ -43,7 +43,7 @@
         </div>
 
         <div class="form-image">
-            <img src="images/design/proprietaire.jpg" alt="Ajout propriétaire">
+            <img src="images/design/proprietaire-.jpg" alt="Ajout propriétaire">
         </div>
     </form>
 </div>

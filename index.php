@@ -1,7 +1,6 @@
 <?php
 session_start();
 
-print_r($_SESSION);
 
 
 require_once("controleur/controleur.class.php");

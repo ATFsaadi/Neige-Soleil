@@ -61,7 +61,7 @@
         </div>
 
         <div class="form-image">
-            <img src="images/design/img1.jpg" alt="Ajout location">
+            <img src="images/design/surfing.jpg" alt="Ajout location" style="width:100%; border:1px solid #ccc; padding:2px;">
         </div>
     </form>
 </div>

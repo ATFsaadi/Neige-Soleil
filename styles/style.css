@@ -1,14 +1,12 @@
-/* variables */
 :root {
-    --color-dark: #2F3E46;       
-    --color-neutral: #CAD2C5;    
-    --color-accent: #84A98C;     
-    --color-secondary: #52796F;  
-    --color-bg: #F6FFF8;         
-    --color-highlight: #A3B18A;  
-    --color-error: #E63946;     
+    --color-dark: #2F3E46;
+    --color-neutral: #DCE3E1;
+    --color-accent: #70C8C0;
+    --color-secondary: #4DB6AC;
+    --color-bg: #F6FFF8;
+    --color-highlight: #A3D9D0;
+    --color-error: #E63946;
 }
-
 
 
 body, html {
@@ -96,6 +94,26 @@ form .btn {
     background-color: transparent;
     box-shadow: 0 4px 10px rgba(0,0,0,0.1);
 }
+
+.custom-file-upload {
+    display: none; /* cache l'input natif */
+}
+
+.custom-file-label {
+    display: inline-block;
+    padding: 10px 20px;
+    background-color: var(--color-accent);
+    color: white;
+    font-weight: 600;
+    border-radius: 8px;
+    cursor: pointer;
+    transition: all 0.3s ease;
+}
+
+.custom-file-label:hover {
+    background-color: var(--color-secondary);
+}
+
 
 form .btn-primary {
     color: var(--color-accent);
@@ -219,30 +237,7 @@ form .error {
     font-weight: 500;
 }
 
-/* responsive */
-@media (max-width: 768px) {
-    .form-with-image {
-        flex-direction: column;
-    }
 
-    .form-with-image .form-fields {
-        padding: 30px 20px;
-    }
-
-    .form-with-image .form-image {
-        width: 100%;
-        min-height: 200px;
-    }
-
-    .form-with-image .form-image img {
-        border-top-right-radius: 0;
-        border-bottom-right-radius: 2rem;
-    }
-}
-
-@media (max-width: 600px) {
-    form { margin: 30px 10px; }
-}
 
 /* form-with-image */
 .form-with-image {
@@ -385,18 +380,120 @@ footer.footer-main p {
     margin: 0;
 }
 
-/* Responsive */
-@media (max-width: 768px) {
+
+/* === Media Queries pour la responsivité === */
+
+/* Petits écrans mobiles (≤ 480px) */
+@media (max-width: 480px) {
+    .logo-text {
+        font-size: 1.2rem;
+    }
+
+    header.header-main {
+        height: 60px;
+        padding: 0 10px;
+    }
+
     .hero {
         padding: 80px 15px;
     }
+
     .hero h1 {
         font-size: 2rem;
     }
+
     .hero p {
         font-size: 1rem;
     }
+
+    .form-with-image {
+        flex-direction: column;
+    }
+
+    .form-with-image .form-image {
+        width: 100%;
+        border-radius: 16px 16px 0 0;
+    }
+
+    .form-with-image .form-fields {
+        padding: 30px 20px;
+    }
+
+    .appartements-grid {
+        grid-template-columns: 1fr;
+        gap: 15px;
+        padding: 0 10px;
+    }
+
+    .appartement-card img {
+        height: 150px;
+    }
+}
+
+/* Tablettes (≤ 768px) */
+@media (max-width: 768px) {
+    .logo-text {
+        font-size: 1.3rem;
+    }
+
+    .hero h1 {
+        font-size: 2.3rem;
+    }
+
+    .hero p {
+        font-size: 1.1rem;
+    }
+
+    .form-with-image {
+        flex-direction: column;
+    }
+
+    .form-with-image .form-image {
+        width: 100%;
+        border-radius: 16px 16px 0 0;
+    }
+
+    .form-with-image .form-fields {
+        padding: 35px 25px;
+    }
+
+    .appartements-grid {
+        grid-template-columns: repeat(auto-fill, minmax(220px, 1fr));
+    }
+
     .appartement-card img {
         height: 180px;
     }
 }
+
+/* Grands écrans (≥ 1200px) */
+@media (min-width: 1200px) {
+    .hero {
+        padding: 150px 20px;
+    }
+
+    .hero h1 {
+        font-size: 3.2rem;
+    }
+
+    .hero p {
+        font-size: 1.3rem;
+    }
+
+    .appartements-grid {
+        max-width: 1400px;
+        gap: 30px;
+    }
+
+    .appartement-card img {
+        height: 250px;
+    }
+}
+
+/* Ajustement général pour images et boutons */
+img, .btn-dashboard, form .btn {
+    max-width: 100%;
+    height: auto;
+    box-sizing: border-box;
+}
+

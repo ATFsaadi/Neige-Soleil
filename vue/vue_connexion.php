@@ -24,7 +24,7 @@
         </div>
 
         <div class="form-image">
-            <img src="images/design/accueil.webp" alt="Image dans le formulaire">
+            <img src="images/design/singup.jpg" alt="Image dans le formulaire" style="width:100%; border:1px solid #ccc; padding:2px;">
         </div>
     </form>
 </div>

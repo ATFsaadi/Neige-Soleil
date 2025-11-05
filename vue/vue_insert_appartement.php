@@ -35,7 +35,7 @@
 
             <!-- image de l'appartement -->
             <div class="form-group mt-3">
-                <input type="file" id="image" name="image[]" accept="image/*" multiple>
+                <input  type= "file" id="image" name="image[]" accept="image/*" multiple>
                 <?php if($appartement && !empty($appartement['image'])): ?>
     <div class="mt-2 d-flex flex-wrap">
         <?php 
@@ -64,7 +64,7 @@
         </div>
         
         <div class="form-image" style="width:250px; text-align:center;">
-            <img src="images/design/appartement.jpg" alt="Design site" style="width:100%; border:1px solid #ccc; padding:2px;">
+            <img src="images/design/appartement-.jpg" alt="Design site" style="width:100%; border:1px solid #ccc; padding:2px;">
         </div>
     </form>
 </div>

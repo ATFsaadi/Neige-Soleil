@@ -1,10 +1,10 @@
 :root {
     --color-dark: #2F3E46;
-    --color-neutral: #CAD2C5;
-    --color-accent: #84A98C;
-    --color-secondary: #52796F;
+    --color-neutral: #DCE3E1;
+    --color-accent: #70C8C0;
+    --color-secondary: #4DB6AC;
     --color-bg: #F6FFF8;
-    --color-highlight: #A3B18A;
+    --color-highlight: #A3D9D0;
     --color-error: #E63946;
 }
 
@@ -13,8 +13,8 @@
 *::before {
     box-sizing: border-box;
 }
-body,
-html {
+
+body, html {
     height: 100%;
     margin: 0;
     padding: 0;
@@ -59,9 +59,9 @@ html {
 }
 
 .home-title {
-    font-size: 2.2rem;
+    font-size: 2.4rem;
     color: var(--color-dark);
-    margin-bottom: 8px;
+    margin-bottom: 10px;
     font-weight: 700;
 }
 
@@ -75,36 +75,59 @@ html {
     display: flex;
     justify-content: center;
     align-items: center;
-    gap: 15px;
+    gap: 16px;
     flex-wrap: wrap;
-    margin-top: 12px;
+    margin-top: 24px;
 }
 
 .home-search input,
 .home-search select {
-    width: 100%;
-    padding: 14px 15px;
+    flex: 1 1 180px;
+    max-width: 280px;
+    padding: 10px 16px;
     border: 1px solid var(--color-neutral);
     border-radius: 12px;
-    background-color: #fffef9;
+    background-color: #fdfefb;
     color: var(--color-dark);
-    font-size: 1rem;
+    font-size: 0.95rem;
     transition: all 0.3s ease;
-    flex: 1 1 200px;
-    max-width: 250px;
+    box-shadow: 0 2px 6px rgba(0,0,0,0.05);
+}
+
+.home-search input::placeholder {
+    color: var(--color-secondary);
+    opacity: 0.7;
 }
 
 .home-search input:focus,
 .home-search select:focus {
     border-color: var(--color-accent);
-    box-shadow: 0 0 10px rgba(132, 169, 140, 0.3);
+    box-shadow: 0 4px 12px rgba(112,200,192,0.3);
     outline: none;
+}
+
+.home-search button {
+    flex-shrink: 0;
+    padding: 10px 22px;
+    border-radius: 12px;
+    background-color: var(--color-accent);
+    border: none;
+    color: #fff;
+    font-size: 0.95rem;
+    font-weight: 600;
+    cursor: pointer;
+    transition: all 0.3s ease;
+}
+
+.home-search button:hover {
+    background-color: var(--color-secondary);
+    transform: translateY(-1px);
+    box-shadow: 0 3px 8px rgba(112,200,192,0.3);
 }
 
 .btn,
 .home-btn,
-.home-contact-form button,
-.home-search button {
+.home-contact-form button {
     display: inline-block;
     font-weight: 700;
     border-radius: 50px;
@@ -112,20 +135,18 @@ html {
     cursor: pointer;
     transition: all 0.3s ease;
     text-decoration: none;
-
     background-color: transparent;
     color: var(--color-accent);
     border: 1px solid var(--color-accent);
-    padding: 14px 25px;
+    padding: 14px 28px;
 }
 
 .btn:hover,
 .home-btn:hover,
-.home-contact-form button:hover,
-.home-search button:hover {
+.home-contact-form button:hover {
     background-color: var(--color-accent);
     color: #fff;
-    box-shadow: 0 6px 15px rgba(132, 169, 140, 0.3);
+    box-shadow: 0 6px 15px rgba(132,169,140,0.3);
     transform: translateY(-3px);
 }
 
@@ -137,19 +158,17 @@ html {
     cursor: pointer;
     transition: all 0.3s ease;
     text-decoration: none;
-
     background: transparent;
     color: var(--color-secondary);
     border: 1px solid var(--color-secondary);
-    padding: 8px 16px;
+    padding: 8px 18px;
 }
 
 .outline:hover {
     background: var(--color-secondary);
     color: #fff;
-    border-color: var(--color-secondary);
     transform: scale(1.05);
-    box-shadow: 0 4px 10px rgba(0, 0, 0, 0.1);
+    box-shadow: 0 4px 12px rgba(0,0,0,0.1);
 }
 
 .home-list-header {
@@ -159,50 +178,45 @@ html {
 }
 
 .home-list-header h2 {
-    font-size: 2rem;
-    margin-bottom: 4px;
+    font-size: 2.2rem;
+    margin-bottom: 6px;
     color: var(--color-dark);
 }
 
 .home-grid {
     display: grid;
-    grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
-    gap: 24px;
+    grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+    gap: 15px;          /* espace uniforme entre cartes */
     justify-content: center;
-    max-width: 1000px;
-    margin: 0 auto;
+    align-items: stretch; /* toutes les cartes ont la même hauteur */
 }
 
+
 .home-grid .card {
-    width: 100%;
-    max-width: 310px;
-    background: #fff;
-    border-radius: 16px;
-    overflow: hidden;
-    box-shadow: 0 5px 15px rgba(0,0,0,0.1);
     display: flex;
     flex-direction: column;
-    transition: transform 0.4s cubic-bezier(0.2, 0.8, 0.2, 1), box-shadow 0.4s ease;
-    text-align: left;
-    margin: 0 auto;
+    justify-content: space-between; /* contenu réparti verticalement */
+    width: 100%;
 }
+
 
 .home-grid .card:hover {
     transform: translateY(-6px);
-    box-shadow: 0 8px 20px rgba(0,0,0,0.15);
+    box-shadow: 0 10px 25px rgba(0,0,0,0.15);
 }
 
 .home-grid .card img {
     width: 100%;
     height: 210px;
     object-fit: cover;
+    border-bottom: 1px solid var(--color-neutral);
 }
 
 .card-body {
-    padding: 15px 20px;
+    padding: 16px 20px;
     display: flex;
     flex-direction: column;
-    gap: 8px;
+    gap: 10px;
 }
 
 .title-row {
@@ -213,13 +227,13 @@ html {
 
 .meta {
     color: var(--color-secondary);
-    font-size: 15px;
+    font-size: 0.9rem;
 }
 
 .card-actions {
     display: flex;
     justify-content: center;
-    gap: 8px;
+    gap: 10px;
     margin-top: 10px;
 }
 
@@ -243,15 +257,13 @@ html {
 }
 
 .modal-card {
-    background: #fff;
-    border-radius: 12px;
+    width: 90vw;
     max-width: 900px;
-    width: 100%;
     max-height: 90vh;
-    overflow: auto;
-    transform: scale(0.9);
-    box-shadow: 0 20px 60px rgba(0,0,0,0.4);
-    transition: transform 0.4s ease;
+    overflow-y: auto;
+    display: flex;
+    flex-direction: column;
+    gap: 15px;
 }
 
 .modal.open .modal-card {
@@ -262,7 +274,7 @@ html {
     display: flex;
     align-items: center;
     justify-content: space-between;
-    padding: 15px 20px;
+    padding: 18px 22px;
     border-bottom: 1px solid var(--color-neutral);
     position: sticky;
     top: 0;
@@ -274,11 +286,11 @@ html {
     padding: 20px;
 }
 
+
 .modal-gallery {
     display: grid;
-    grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
-    gap: 16px;
-    margin-bottom: 20px;
+    grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+    gap: 10px;
 }
 
 .modal-gallery img {
@@ -287,12 +299,6 @@ html {
     object-fit: cover;
     border-radius: 8px;
     box-shadow: 0 2px 8px rgba(0,0,0,0.08);
-}
-
-.modal-body > div {
-    border-top: 1px solid var(--color-neutral);
-    padding-top: 20px;
-    margin-top: 20px;
 }
 
 .home-contact {
@@ -312,7 +318,7 @@ html {
 
 .home-contact-card h3 {
     font-size: 2rem;
-    margin-bottom: 10px;
+    margin-bottom: 12px;
     color: var(--color-accent);
     font-weight: 600;
 }
@@ -325,7 +331,7 @@ html {
 .home-contact-form {
     display: flex;
     flex-direction: column;
-    gap: 16px;
+    gap: 18px;
     width: 100%;
     max-width: 640px;
     margin: 0 auto;
@@ -343,7 +349,7 @@ html {
 .home-contact-form input,
 .home-contact-form textarea {
     width: 100%;
-    padding: 14px 15px;
+    padding: 14px 18px;
     border: 1px solid var(--color-neutral);
     border-radius: 12px;
     background-color: #fffef9;
@@ -356,7 +362,7 @@ html {
 .home-contact-form textarea:focus {
     outline: none;
     border-color: var(--color-accent);
-    box-shadow: 0 0 10px rgba(132, 169, 140, 0.3);
+    box-shadow: 0 0 10px rgba(112,200,192,0.3);
 }
 
 .home-contact-form textarea {
@@ -369,25 +375,185 @@ html {
     margin-top: 10px;
 }
 
-.no-global-style {
-    background: none !important;
-    box-shadow: none !important;
-    margin: 0 !important;
-    padding: 0 !important;
-    border-radius: 0 !important;
-    max-width: none !important;
-    position: static !important;
+.btn-danger {
+    background-color: var(--color-error);
+    border: none;
+    color: #fff;
 }
 
-@media (max-width: 768px) {
+.btn-danger:hover {
+    background-color: #d62828;
+}
+
+.btn-warning {
+    background-color: var(--color-secondary);
+    border: none;
+    color: #fff;
+}
+
+.btn-warning:hover {
+    background-color: var(--color-accent);
+}
+/* === Media Queries pour la responsivité === */
+
+/* === Titres et sections responsive === */
+
+/* Desktop par défaut */
+.home-title {
+    font-size: 2.4rem;
+    font-weight: 700;
+    margin-bottom: 10px;
+    color: var(--color-dark);
+}
+
+.home-subtitle {
+    font-size: 1.1rem;
+    margin-bottom: 28px;
+    color: var(--color-secondary);
+}
+
+/* Petits écrans mobiles (≤ 480px) */
+@media (max-width: 480px) {
+    .home-hero {
+        padding: 30px 15px;
+    }
+
+    .home-title {
+        font-size: 1.8rem;
+    }
+
+    .home-subtitle {
+        font-size: 1rem;
+        margin-bottom: 20px;
+    }
+
     .home-search {
         flex-direction: column;
-        align-items: stretch;
+        gap: 12px;
     }
-}
 
-@media (max-width: 640px) {
+    .home-search input,
+    .home-search select,
+    .home-search button {
+        max-width: 100%;
+    }
+
+    .home-grid {
+        grid-template-columns: 1fr;
+        gap: 15px;
+    }
+
+    .home-grid .card img {
+        height: 150px;
+    }
+
+    .modal-gallery {
+        grid-template-columns: 1fr;
+    }
+
+    .modal-gallery img {
+        height: 180px;
+    }
+
+    .home-contact-card {
+        padding: 25px 15px;
+    }
+
+    .home-contact-card h3 {
+        font-size: 1.5rem;
+    }
+
+    .home-contact-card p {
+        font-size: 0.95rem;
+    }
+
     .home-form-row {
         flex-direction: column;
     }
+}
+
+/* Tablettes (≤ 768px) */
+@media (max-width: 768px) {
+    .home-hero {
+        padding: 40px 20px;
+    }
+
+    .home-title {
+        font-size: 2rem;
+    }
+
+    .home-subtitle {
+        font-size: 1.05rem;
+    }
+
+    .home-search {
+        flex-wrap: wrap;
+        gap: 14px;
+    }
+
+    .home-grid {
+        grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+        gap: 20px;
+    }
+
+    .home-grid .card img {
+        height: 180px;
+    }
+
+    .modal-gallery {
+        grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+    }
+
+    .modal-gallery img {
+        height: 200px;
+    }
+
+    .home-contact-card {
+        padding: 30px 20px;
+    }
+}
+
+/* Grands écrans (≥ 1200px) */
+@media (min-width: 1200px) {
+    .home-hero {
+        padding: 60px 30px;
+    }
+
+    .home-title {
+        font-size: 2.8rem;
+    }
+
+    .home-subtitle {
+        font-size: 1.2rem;
+    }
+
+    .home-grid {
+        max-width: 1200px;
+        gap: 26px;
+    }
+
+    .home-grid .card img {
+        height: 230px;
+    }
+
+    .modal-gallery img {
+        height: 250px;
+    }
+
+    .home-contact-card {
+        max-width: 800px;
+        padding: 50px 40px;
+    }
+}
+.custom-file-upload {
+    display: inline-block;
+    padding: 8px 15px;
+    cursor: pointer;
+    background-color: var(--color-accent);
+    color: white;
+    border-radius: 5px;
+}
+
+.custom-file-upload input[type="file"] {
+    display: none; /* cache l'input natif */
 }

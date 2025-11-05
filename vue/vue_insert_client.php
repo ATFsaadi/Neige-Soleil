@@ -43,7 +43,7 @@
         </div>
 
         <div class="form-image">
-            <img src="images/design/client.jpg" alt="Ajout client">
+            <img src="images/design/client-.jpg" alt="Ajout client "  style="width:100%; border:1px solid #ccc; padding:2px;">
         </div>
     </form>
 </div>

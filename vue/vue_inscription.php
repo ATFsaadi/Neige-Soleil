@@ -34,7 +34,7 @@
         </div>
 
         <div class="form-image">
-            <img src="images/design/singup.webp" alt="Image inscription">
+            <img src="images/design/singin.jpg" alt="Image inscription" style="width:100%; border:1px solid #ccc; padding:2px;">
         </div>
     </form>
 </div>
