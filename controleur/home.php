@@ -34,7 +34,7 @@ $lesAppartements = array_map(function($a){
   <!-- filtre -->
   <section class="home-hero">
     <div class="home-hero-content">
-      <h1 class="home-title">Trouvez votre prochain appartement</h1>
+      <h1 class="home-title">Trouvez votre prochain destination!!!</h1>
     
       <form class="home-search" onsubmit="event.preventDefault(); applyFilters();">
         <input id="q" placeholder="Ville, quartier ou mot-clé" />
