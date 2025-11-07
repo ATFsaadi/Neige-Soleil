@@ -750,9 +750,43 @@ form .error {
     .appartement-card img { height: 250px; }
 }
 
-/* Utilitaires généraux */
 img, .btn-dashboard, form .btn {
     max-width: 100%;
     height: auto;
     box-sizing: border-box;
+}
+
+
+table td:last-child {
+    white-space: nowrap !important; 
+    text-align: center;             
+    vertical-align: middle;
+}
+
+
+table td a.btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    vertical-align: middle;
+    margin-right: 6px;
+}
+
+table td a.btn:last-child {
+    margin-right: 0;
+}
+
+
+@media (max-width: 768px) {
+    table td a.btn {
+        padding: 0.25rem 0.5rem;
+        font-size: 0.85rem;
+    }
+}
+
+@media (max-width: 480px) {
+    table td a.btn {
+        padding: 0.2rem 0.4rem;
+        font-size: 0.8rem;
+    }
 }

@@ -53,113 +53,157 @@ CREATE TABLE IF NOT EXISTS Utilisateur (
     date_creation DATETIME DEFAULT CURRENT_TIMESTAMP
 );
 
--- Table Client (15 enregistrements)
+
+-- cliant
 INSERT INTO Client (nom, prenom, email, adresse) VALUES
-('Dupont', 'Claire', 'claire.dupont@gmail.com', '12 Rue de la République, Paris, France'),
-('Martin', 'Louis', 'louis.martin@gmail.com', '5 Avenue de l’Opéra, Lyon, France'),
-('Durand', 'Julien', 'julien.durand@gmail.com', '22 Rue Victor Hugo, Marseille, France'),
-('Bernard', 'Anne', 'anne.bernard@gmail.com', '8 Rue Lafayette, Toulouse, France'),
-('Petit', 'Sophie', 'sophie.petit@gmail.com', '14 Boulevard Saint-Michel, Nice, France'),
-('Moreau', 'Thomas', 'thomas.moreau@gmail.com', '3 Rue du Général Leclerc, Paris, France'),
-('Benoit', 'Claire', 'claire.benoit@gmail.com', '11 Rue Jean Jaurès, Lille, France'),
-('Leroy', 'Éric', 'eric.leroy@gmail.com', '7 Rue Nationale, Nantes, France'),
-('Roux', 'Camille', 'camille.roux@gmail.com', '19 Rue de Metz, Strasbourg, France'),
-('Faure', 'Lucas', 'lucas.faure@gmail.com', '25 Rue de Lyon, Bordeaux, France'),
-('Benziane', 'Karim', 'karim.benziane@gmail.com', '10 Rue des Rosiers, Paris, France'),
-('Aït Ahmed', 'Lamia', 'lamia.aitahmed@gmail.com', '6 Rue de l’Église, Lyon, France'),
-('Cherifi', 'Sofia', 'sofia.cherifi@gmail.com', '14 Rue du Maréchal, Marseille, France'),
-('Mammeri', 'Sami', 'sami.mammeri@gmail.com', '21 Rue Pasteur, Lille, France'),
-('Aït Ouali', 'Meriem', 'meriem.aitouali@gmail.com', '3 Boulevard Carnot, Toulouse, France');
+('Dupont', 'Claire', 'claire.dupont@gmail.com', '12 Rue de la République, Paris'),
+('Martin', 'Louis', 'louis.martin@gmail.com', '5 Avenue de l’Opéra, Lyon'),
+('Durand', 'Julien', 'julien.durand@gmail.com', '22 Rue Victor Hugo, Marseille'),
+('Bernard', 'Anne', 'anne.bernard@gmail.com', '8 Rue Lafayette, Toulouse'),
+('Petit', 'Sophie', 'sophie.petit@gmail.com', '14 Boulevard Saint-Michel, Nice'),
+('Moreau', 'Thomas', 'thomas.moreau@gmail.com', '3 Rue du Général Leclerc, Bordeaux'),
+('Benoit', 'Claire', 'claire.benoit@gmail.com', '11 Rue Jean Jaurès, Lille'),
+('Leroy', 'Éric', 'eric.leroy@gmail.com', '7 Rue Nationale, Nantes'),
+('Roux', 'Camille', 'camille.roux@gmail.com', '19 Rue de Metz, Strasbourg'),
+('Faure', 'Lucas', 'lucas.faure@gmail.com', '25 Rue de Lyon, Grenoble'),
+('Lambert', 'Julie', 'julie.lambert@gmail.com', '10 Rue des Alpes, Annecy'),
+('Girard', 'Nicolas', 'nicolas.girard@gmail.com', '3 Rue du Lac, Chamonix'),
+('Besson', 'Marie', 'marie.besson@gmail.com', '7 Avenue des Neiges, Val d’Isère'),
+('Caron', 'Hugo', 'hugo.caron@gmail.com', '9 Rue Mont-Blanc, Megève'),
+('Leclerc', 'Emma', 'emma.leclerc@gmail.com', '5 Chemin du Glacier, Tignes'),
+('Renaud', 'Paul', 'paul.renaud@gmail.com', '4 Rue des Sports, Les Deux Alpes'),
+('Perrin', 'Lucie', 'lucie.perrin@gmail.com', '6 Rue de la Forêt, Briançon'),
+('Collet', 'Léo', 'leo.collet@gmail.com', '12 Route des Chalets, Morzine'),
+('Rolland', 'Nina', 'nina.rolland@gmail.com', '17 Rue des Sapins, La Clusaz'),
+('Noir', 'Maxime', 'maxime.noir@gmail.com', '10 Rue du Jura, Les Rousses'),
+('Masson', 'Laura', 'laura.masson@gmail.com', '8 Rue du Mont-Dore, Super-Besse'),
+('Giraud', 'Hugo', 'hugo.giraud@gmail.com', '5 Rue du Reposoir, Avoriaz'),
+('Baron', 'Alice', 'alice.baron@gmail.com', '11 Avenue des Cimes, Les Arcs'),
+('Lemoine', 'Lucas', 'lucas.lemoine@gmail.com', '13 Rue des Pistes, Courchevel'),
+('Chevalier', 'Sarah', 'sarah.chevalier@gmail.com', '9 Rue des Sommets, Serre-Chevalier');
 
--- Table Proprietaire (15 enregistrements)
+
+-- proprietaire 
 INSERT INTO Proprietaire (nom, prenom, email, adresse) VALUES
-('Dupont', 'Pierre', 'pierre.dupont@gmail.com', '12 Rue de la République, Paris, France'),
-('Martin', 'Marie', 'marie.martin@gmail.com', '5 Avenue de l’Opéra, Lyon, France'),
-('Durand', 'Jean', 'jean.durand@gmail.com', '22 Rue Victor Hugo, Marseille, France'),
-('Bernard', 'Lucie', 'lucie.bernard@gmail.com', '8 Rue Lafayette, Toulouse, France'),
-('Petit', 'Antoine', 'antoine.petit@gmail.com', '14 Boulevard Saint-Michel, Nice, France'),
-('Moreau', 'Claire', 'claire.moreau@gmail.com', '3 Rue du Général Leclerc, Paris, France'),
-('Benoit', 'Éric', 'eric.benoit@gmail.com', '11 Rue Jean Jaurès, Lille, France'),
-('Leroy', 'Sophie', 'sophie.leroy@gmail.com', '7 Rue Nationale, Nantes, France'),
-('Roux', 'Julien', 'julien.roux@gmail.com', '19 Rue de Metz, Strasbourg, France'),
-('Faure', 'Emma', 'emma.faure@gmail.com', '25 Rue de Lyon, Bordeaux, France'),
-('Amrani', 'Ahmed', 'ahmed.amrani@gmail.com', '10 Rue des Rosiers, Paris, France'),
-('Fellah', 'Imane', 'imane.fellah@gmail.com', '6 Rue de l’Église, Lyon, France'),
-('Ziani', 'Omar', 'omar.ziani@gmail.com', '14 Rue du Maréchal, Marseille, France'),
-('Benkirane', 'Rania', 'rania.benkirane@gmail.com', '21 Rue Pasteur, Lille, France'),
-('Saidi', 'Noureddine', 'noureddine.saidi@gmail.com', '3 Boulevard Carnot, Toulouse, France');
+('Morel', 'Pierre', 'pierre.morel@gmail.com', '1 Rue des Chalets, Chamonix'),
+('Fontaine', 'Isabelle', 'isabelle.fontaine@gmail.com', '2 Rue du Lac, Annecy'),
+('Clement', 'Jean', 'jean.clement@gmail.com', '3 Rue des Pistes, Megève'),
+('Riviere', 'Sophie', 'sophie.riviere@gmail.com', '4 Rue de la Montagne, Val d’Isère'),
+('Mercier', 'Antoine', 'antoine.mercier@gmail.com', '5 Rue du Glacier, Tignes'),
+('Garnier', 'Claire', 'claire.garnier@gmail.com', '6 Rue des Alpages, Les Deux Alpes'),
+('Blanc', 'Paul', 'paul.blanc@gmail.com', '7 Rue de la Forêt, Morzine'),
+('Lopez', 'Emma', 'emma.lopez@gmail.com', '8 Rue des Sapins, La Clusaz'),
+('Fabre', 'Julien', 'julien.fabre@gmail.com', '9 Rue du Reposoir, Avoriaz'),
+('Henry', 'Lucas', 'lucas.henry@gmail.com', '10 Rue des Cimes, Les Arcs'),
+('Guillet', 'Marie', 'marie.guillet@gmail.com', '11 Rue des Sommets, Courchevel'),
+('Lemoine', 'Thomas', 'thomas.lemoine@gmail.com', '12 Rue du Jura, Les Rousses'),
+('Giraud', 'Camille', 'camille.giraud@gmail.com', '13 Rue du Mont-Dore, Super-Besse'),
+('Bailly', 'Nina', 'nina.bailly@gmail.com', '14 Rue des Chalets, Briançon'),
+('Adam', 'Olivier', 'olivier.adam@gmail.com', '15 Rue du Glacier, Tignes'),
+('Besson', 'Manon', 'manon.besson@gmail.com', '16 Rue des Alpes, Chamonix'),
+('Caron', 'Léa', 'lea.caron@gmail.com', '17 Rue des Sapins, La Clusaz'),
+('Legrand', 'Hugo', 'hugo.legrand@gmail.com', '18 Rue du Reposoir, Avoriaz'),
+('Michel', 'Alice', 'alice.michel@gmail.com', '19 Avenue des Cimes, Les Arcs'),
+('Poirier', 'Maxime', 'maxime.poirier@gmail.com', '20 Rue des Sommets, Serre-Chevalier'),
+('Dupuis', 'Lucie', 'lucie.dupuis@gmail.com', '21 Rue du Mont-Blanc, Megève'),
+('Renard', 'Jules', 'jules.renard@gmail.com', '22 Rue des Sports, Les Deux Alpes'),
+('Marchand', 'Zoé', 'zoe.marchand@gmail.com', '23 Rue de la Forêt, Morzine'),
+('Guillon', 'Eva', 'eva.guillon@gmail.com', '24 Rue des Alpages, Les Saisies'),
+('Colin', 'Noah', 'noah.colin@gmail.com', '25 Rue des Pistes, Val Thorens');
 
--- Table Appartement (15 enregistrements)
-INSERT INTO Appartement (adresse, surface, designation, idproprio) VALUES
-('12 Rue de la République, Paris', 55.00, 'Appartement cosy', 1),
-('5 Avenue de l’Opéra, Lyon', 80.50, 'Grand T2', 2),
-('22 Rue Victor Hugo, Marseille', 65.25, 'Studio lumineux', 3),
-('8 Rue Lafayette, Toulouse', 120.00, 'Appartement familial', 4),
-('14 Boulevard Saint-Michel, Nice', 90.75, 'T3 moderne', 5),
-('3 Rue du Général Leclerc, Paris', 45.50, 'Petit studio', 6),
-('11 Rue Jean Jaurès, Lille', 110.00, 'T4 spacieux', 7),
-('7 Rue Nationale, Nantes', 70.00, 'Appartement confortable', 8),
-('19 Rue de Metz, Strasbourg', 95.00, 'T3 refait à neuf', 9),
-('25 Rue de Lyon, Bordeaux', 60.00, 'Appartement charmant', 10),
-('10 Rue des Rosiers, Paris', 75.00, 'Appartement moderne', 11),
-('6 Rue de l’Église, Lyon', 85.50, 'T2 lumineux', 12),
-('14 Rue du Maréchal, Marseille', 65.00, 'Studio pratique', 13),
-('21 Rue Pasteur, Lille', 130.00, 'Grand T4', 14),
-('3 Boulevard Carnot, Toulouse', 95.25, 'T3 moderne', 15);
-
--- Table Location (15 enregistrements)
+-- location
 INSERT INTO Location (dateDebut, dateFin, description, idappart, idclient) VALUES
 ('2025-01-05', '2025-03-05', 'Location courte durée', 1, 1),
-('2025-02-10', '2025-06-10', 'Location meublée', 2, 2),
-('2025-03-01', '2025-05-01', 'Location étudiant', 3, 3),
-('2025-04-15', '2025-07-15', 'Location familiale', 4, 4),
-('2025-05-20', '2025-09-20', 'Location saisonnière', 5, 5),
+('2025-02-10', '2025-04-10', 'Location meublée', 2, 2),
+('2025-03-01', '2025-05-01', 'Séjour ski familial', 3, 3),
+('2025-04-15', '2025-06-15', 'Location saisonnière', 4, 4),
+('2025-05-20', '2025-07-20', 'Vacances à la montagne', 5, 5),
 ('2025-06-01', '2025-08-01', 'Location courte durée', 6, 6),
-('2025-07-10', '2025-12-10', 'Location longue durée', 7, 7),
-('2025-08-05', '2025-11-05', 'Location meublée', 8, 8),
-('2025-09-01', '2026-01-01', 'Location annuelle', 9, 9),
-('2025-10-10', '2026-02-10', 'Location temporaire', 10, 10),
-('2025-11-01', '2026-03-01', 'Location courte durée', 11, 11),
-('2025-11-15', '2026-04-15', 'Location meublée', 12, 12),
-('2025-12-01', '2026-02-28', 'Location étudiant', 13, 13),
-('2025-12-15', '2026-05-15', 'Location familiale', 14, 14),
-('2026-01-01', '2026-06-01', 'Location saisonnière', 15, 15);
+('2025-07-10', '2025-09-10', 'Séjour estival', 7, 7),
+('2025-08-05', '2025-10-05', 'Location meublée', 8, 8),
+('2025-09-01', '2025-11-01', 'Séjour longue durée', 9, 9),
+('2025-10-10', '2026-01-10', 'Hiver au ski', 10, 10),
+('2025-11-01', '2026-02-01', 'Saison de neige', 11, 11),
+('2025-11-15', '2026-03-15', 'Location longue durée', 12, 12),
+('2025-12-01', '2026-02-28', 'Séjour ski', 13, 13),
+('2025-12-15', '2026-04-15', 'Vacances familiales', 14, 14),
+('2026-01-01', '2026-05-01', 'Location montagne', 15, 15),
+('2026-02-01', '2026-06-01', 'Location meublée', 16, 16),
+('2026-03-01', '2026-07-01', 'Séjour printemps', 17, 17),
+('2026-04-01', '2026-08-01', 'Location été', 18, 18),
+('2026-05-01', '2026-09-01', 'Séjour famille', 19, 19),
+('2026-06-01', '2026-10-01', 'Location longue durée', 20, 20),
+('2026-07-01', '2026-11-01', 'Saison montagne', 21, 21),
+('2026-08-01', '2026-12-01', 'Location meublée', 22, 22),
+('2026-09-01', '2027-01-01', 'Vacances d’hiver', 23, 23),
+('2026-10-01', '2027-02-01', 'Séjour ski', 24, 24),
+('2026-11-01', '2027-03-01', 'Location saisonnière', 25, 25);
 
--- Table Utilisateur (15 enregistrements)
+
+-- utilisateur 
 INSERT INTO Utilisateur (nom, prenom, email, mdp, role) VALUES
-('Dupont', 'Claire', 'claire.dupont@gmail.com', 'mdp123', 'admin'),
+('Admin', 'Principal', 'admin@ns.com', 'admin123', 'admin'),
 ('Martin', 'Louis', 'louis.martin@gmail.com', 'mdp123', 'agent'),
+('Dupont', 'Claire', 'claire.dupont@gmail.com', 'mdp123', 'client'),
 ('Durand', 'Julien', 'julien.durand@gmail.com', 'mdp123', 'client'),
-('Bernard', 'Anne', 'anne.bernard@gmail.com', 'mdp123', 'client'),
-('Petit', 'Sophie', 'sophie.petit@gmail.com', 'mdp123', 'agent'),
-('Moreau', 'Thomas', 'thomas.moreau@gmail.com', 'mdp123', 'client'),
-('Benoit', 'Claire', 'claire.benoit@gmail.com', 'mdp123', 'admin'),
+('Bernard', 'Anne', 'anne.bernard@gmail.com', 'mdp123', 'agent'),
+('Petit', 'Sophie', 'sophie.petit@gmail.com', 'mdp123', 'client'),
+('Moreau', 'Thomas', 'thomas.moreau@gmail.com', 'mdp123', 'agent'),
+('Benoit', 'Claire', 'claire.benoit@gmail.com', 'mdp123', 'client'),
 ('Leroy', 'Éric', 'eric.leroy@gmail.com', 'mdp123', 'client'),
-('Roux', 'Camille', 'camille.roux@gmail.com', 'mdp123', 'agent'),
-('Faure', 'Lucas', 'lucas.faure@gmail.com', 'mdp123', 'client'),
-('Benziane', 'Karim', 'karim.benziane@gmail.com', 'mdp123', 'client'),
-('Aït Ahmed', 'Lamia', 'lamia.aitahmed@gmail.com', 'mdp123', 'agent'),
-('Cherifi', 'Sofia', 'sofia.cherifi@gmail.com', 'mdp123', 'client'),
-('Mammeri', 'Sami', 'sami.mammeri@gmail.com', 'mdp123', 'client'),
-('Aït Ouali', 'Meriem', 'meriem.aitouali@gmail.com', 'mdp123', 'agent');
+('Roux', 'Camille', 'camille.roux@gmail.com', 'mdp123', 'client'),
+('Faure', 'Lucas', 'lucas.faure@gmail.com', 'mdp123', 'agent'),
+('Lambert', 'Julie', 'julie.lambert@gmail.com', 'mdp123', 'client'),
+('Girard', 'Nicolas', 'nicolas.girard@gmail.com', 'mdp123', 'agent'),
+('Besson', 'Marie', 'marie.besson@gmail.com', 'mdp123', 'client'),
+('Caron', 'Hugo', 'hugo.caron@gmail.com', 'mdp123', 'client'),
+('Leclerc', 'Emma', 'emma.leclerc@gmail.com', 'mdp123', 'agent'),
+('Renaud', 'Paul', 'paul.renaud@gmail.com', 'mdp123', 'client'),
+('Perrin', 'Lucie', 'lucie.perrin@gmail.com', 'mdp123', 'client'),
+('Collet', 'Léo', 'leo.collet@gmail.com', 'mdp123', 'client'),
+('Rolland', 'Nina', 'nina.rolland@gmail.com', 'mdp123', 'agent'),
+('Noir', 'Maxime', 'maxime.noir@gmail.com', 'mdp123', 'client'),
+('Masson', 'Laura', 'laura.masson@gmail.com', 'mdp123', 'agent'),
+('Giraud', 'Hugo', 'hugo.giraud@gmail.com', 'mdp123', 'client'),
+('Baron', 'Alice', 'alice.baron@gmail.com', 'mdp123', 'client'),
+('Chevalier', 'Sarah', 'sarah.chevalier@gmail.com', 'mdp123', 'agent');
 
-ALTER TABLE appartement ADD COLUMN image VARCHAR(255);
 
+-- appartement 
+INSERT INTO Appartement (adresse, surface, designation, idproprio) VALUES
+-- 🌊 Surf / Océan
+('12 Rue des Dunes, Biarritz', 70.00, 'Appartement surf avec vue sur l’océan', 1),
+('8 Avenue des Plages, Hossegor', 65.00, 'T2 moderne à 200m de la plage', 2),
+('5 Rue du Port, Lacanau-Océan', 80.00, 'Appartement lumineux pour surfeurs', 3),
+('3 Allée des Mouettes, Anglet', 55.00, 'Studio en bord de mer', 4),
+('14 Rue des Sables, Saint-Jean-de-Luz', 90.00, 'T3 avec terrasse face à la mer', 5),
 
+-- 🏔️ Ski / Neige / Montagne
+('10 Rue du Mont-Blanc, Chamonix', 75.00, 'Appartement vue Mont-Blanc', 6),
+('22 Route du Col, Tignes', 85.00, 'T3 proche des remontées mécaniques', 7),
+('8 Chemin du Glacier, Les Deux Alpes', 95.00, 'Appartement familial balcon panoramique', 8),
+('14 Rue des Chalets, Megève', 120.00, 'Chalet luxueux centre station', 9),
+('19 Rue du Reposoir, Avoriaz', 80.00, 'Studio moderne ski-in ski-out', 10),
 
-UPDATE Appartement SET image = 'images/biens/appart1.jpg' WHERE idappart = 1;
-UPDATE Appartement SET image = 'images/biens/appart2.jpg' WHERE idappart = 2;
-UPDATE Appartement SET image = 'images/biens/appart3.jpg' WHERE idappart = 3;
-UPDATE Appartement SET image = 'images/biens/appart4.jpg' WHERE idappart = 4;
-UPDATE Appartement SET image = 'images/biens/appart5.jpg' WHERE idappart = 5;
-UPDATE Appartement SET image = 'images/biens/appart6.jpg' WHERE idappart = 6;
-UPDATE Appartement SET image = 'images/biens/appart7.jpg' WHERE idappart = 7;
-UPDATE Appartement SET image = 'images/biens/appart8.jpg' WHERE idappart = 8;
-UPDATE Appartement SET image = 'images/biens/appart9.jpg' WHERE idappart = 9;
-UPDATE Appartement SET image = 'images/biens/appart10.jpg' WHERE idappart = 10;
-UPDATE Appartement SET image = 'images/biens/appart11.jpg' WHERE idappart = 11;
-UPDATE Appartement SET image = 'images/biens/appart12.jpg' WHERE idappart = 12;
-UPDATE Appartement SET image = 'images/biens/appart13.jpg' WHERE idappart = 13;
-UPDATE Appartement SET image = 'images/biens/appart14.jpg' WHERE idappart = 14;
-UPDATE Appartement SET image = 'images/biens/appart15.jpg' WHERE idappart = 15;
+-- 🥾 Randonnée / Nature / Lacs
+('25 Chemin du Lac, Annecy', 65.00, 'Appartement vue lac et montagne', 11),
+('6 Rue des Gorges, Verdon-sur-Mer', 70.00, 'Appartement pour amateurs de canyoning', 12),
+('9 Rue du Massif, Les Écrins', 90.00, 'T3 idéal pour randonneurs', 13),
+('4 Rue des Forêts, Gérardmer', 75.00, 'Appartement nature près du lac', 14),
+('3 Route du Pic, Cauterets', 85.00, 'Appartement avec accès sentiers de montagne', 15),
+
+-- 🚴‍♂️ / Parapente / Escalade / Aventure
+('7 Rue des Airs, Millau', 95.00, 'Appartement proche du viaduc, spot parapente', 16),
+('15 Rue des Falaises, Cassis', 70.00, 'Appartement avec vue sur les calanques', 17),
+('11 Chemin du Rocher, Fontaine-de-Vaucluse', 80.00, 'Appartement pour escalade et kayak', 18),
+('9 Avenue du Ventoux, Bédoin', 85.00, 'Appartement pour cyclistes du Mont Ventoux', 19),
+('17 Rue du Cirque, Gavarnie', 90.00, 'Appartement face aux montagnes', 20),
+
+-- 🌅 Campagne / Détente / Mixte
+('2 Rue du Château, Annecy-le-Vieux', 100.00, 'Appartement calme entre lac et montagne', 21),
+('5 Rue du Bourg, Argelès-sur-Mer', 60.00, 'T2 entre mer et montagne', 22),
+('13 Rue du Lac Bleu, Gérardmer', 70.00, 'Appartement cosy avec cheminée', 23),
+('8 Rue des Pins, Capbreton', 75.00, 'Appartement entre océan et forêt', 24),
+('10 Rue du Village, Morzine', 90.00, 'Appartement typique montagne et nature', 25);
+
 
